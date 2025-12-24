@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Midnight Blue Color Scheme */
+  --color-background: #0D1117;
+  --color-background-light: #F6F8FA;
+  --color-foreground: #E6EDF3;
+  --color-foreground-light: #24292F;
+
+  --color-primary: #1E3A5F;
+  --color-secondary: #6E7681;
+  --color-accent: #58A6FF;
+  --color-accent-hover: #79B8FF;
+
+  --color-muted: #161B22;
+  --color-border: #30363D;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #0D1117 0%, #1E3A5F 50%, #0D1117 100%);
+  --gradient-accent: linear-gradient(90deg, #58A6FF 0%, #1E6FD9 100%);
+  --gradient-subtle: linear-gradient(180deg, #161B22 0%, #0D1117 100%);
+}
+
+/* Base styles */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Headings use Manrope */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
