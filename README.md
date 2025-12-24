@@ -1,6 +1,6 @@
 # Timothy Moniaga - Portfolio
 
-My personal portfolio website built with the T3 Stack.
+My personal portfolio website built with Next.js and Tailwind CSS.
 
 ## Todo List
 
@@ -27,8 +27,6 @@ My personal portfolio website built with the T3 Stack.
 - [ ] Add SEO metadata and OpenGraph tags
 
 ### Phase 4: Launch
-- [ ] Set up PostgreSQL database (if needed for contact form)
-- [ ] Configure environment variables for production
 - [ ] Deploy to Vercel
 - [ ] Set up custom domain (optional)
 - [ ] Test all functionality in production
@@ -37,9 +35,6 @@ My personal portfolio website built with the T3 Stack.
 
 - **Framework**: [Next.js 15](https://nextjs.org) with App Router
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com)
-- **API**: [tRPC](https://trpc.io) for type-safe APIs
-- **Database**: [Drizzle ORM](https://orm.drizzle.team) with PostgreSQL
-- **Auth**: [NextAuth.js](https://next-auth.js.org) (available if needed)
 - **Validation**: [Zod](https://zod.dev)
 
 ## Getting Started
@@ -47,7 +42,6 @@ My personal portfolio website built with the T3 Stack.
 ### Prerequisites
 - Node.js 18+
 - pnpm (`npm install -g pnpm`)
-- PostgreSQL database (or use the included Docker script)
 
 ### Setup
 
@@ -56,23 +50,7 @@ My personal portfolio website built with the T3 Stack.
    pnpm install
    ```
 
-2. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   Then edit `.env` with your database URL and other secrets.
-
-3. **Start the database** (optional, if using Docker)
-   ```bash
-   ./start-database.sh
-   ```
-
-4. **Push database schema**
-   ```bash
-   pnpm db:push
-   ```
-
-5. **Run development server**
+2. **Run development server**
    ```bash
    pnpm dev
    ```
@@ -88,25 +66,17 @@ My personal portfolio website built with the T3 Stack.
 | `pnpm start` | Start production server |
 | `pnpm check` | Run linting and type checking |
 | `pnpm format:write` | Format code with Prettier |
-| `pnpm db:studio` | Open Drizzle Studio to view database |
-| `pnpm db:push` | Push schema changes to database |
 
 ## Project Structure
 
 ```
 src/
-├── app/                 # Next.js App Router pages
-│   ├── _components/     # Page-specific components
-│   ├── api/             # API routes
-│   ├── layout.tsx       # Root layout
+├── app/
+│   ├── layout.tsx       # Root layout with fonts
 │   └── page.tsx         # Homepage
-├── server/
-│   ├── api/             # tRPC routers
-│   ├── auth/            # NextAuth configuration
-│   └── db/              # Drizzle schema and client
 ├── styles/
-│   └── globals.css      # Global styles
-└── trpc/                # tRPC client setup
+│   └── globals.css      # Global styles & Tailwind theme
+└── env.js               # Environment variable validation
 ```
 
 ## Deployment
@@ -115,7 +85,4 @@ This project is optimized for deployment on [Vercel](https://vercel.com):
 
 1. Push your code to GitHub
 2. Import the repository in Vercel
-3. Add environment variables in the Vercel dashboard
-4. Deploy
-
-For other platforms, see the [T3 deployment guides](https://create.t3.gg/en/deployment).
+3. Deploy (no environment variables needed)
